@@ -6,7 +6,6 @@ const Service = {
     async shorten(originalUrl: string): Promise<string> {
         if (!validateUrl(originalUrl)) throw new Error("Invalid URL");
 
-        await redisClient.setNX("shortner_url_counter", "14776336");
         const counter = await redisClient.incr("shortner_url_counter");
 
         if (!counter) throw new Error("Could not generate short URL");
@@ -16,8 +15,18 @@ const Service = {
         await Repository.save(shortKey, originalUrl);
 
         return shortKey;
-    }
+    },
 
+    async resolve(shortKey: string): Promise<string | null> {
+        const originalUrl = await Repository.getUrl(shortKey.toString());
+        if (!originalUrl) throw new Error("URL not found");
+        return originalUrl;
+    },
+
+    async getAll(): Promise<Array<{ shortKey: string, originalUrl: string }>> {
+        const urls = await Repository.getAll();
+        return urls;
+    },
 }
 
 

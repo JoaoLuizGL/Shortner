@@ -9,4 +9,5 @@ redisClient.on("error", (err) => {
 });
 
 redisClient.connect();
+redisClient.setNX("shortner_url_counter", "14776336");
 export default redisClient;
