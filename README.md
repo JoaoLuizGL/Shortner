@@ -9,13 +9,13 @@ Encurtador de URLs, com backend em **Node.js** e frontend em **React**, ambos ut
 ### Tela inicial
 
 <p align="center">
-  <img src="./frontend/src/assets/main.jpg" alt="Tela inicial do encurtador" width="700"/>
+  <img src="./Frontend/src/assets/main.jpg" alt="Tela inicial do encurtador" width="700"/>
 </p>
 
 ### Modal com URL encurtada
 
 <p align="center">
-  <img src="./frontend/src/assets/modal.jpg" alt="URL encurtada gerada" width="700"/>
+  <img src="./Frontend/src/assets/modal.jpg" alt="URL encurtada gerada" width="700"/>
 </p>
 
 ---
